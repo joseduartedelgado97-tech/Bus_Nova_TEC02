@@ -75,6 +75,7 @@ public class Atencion {
         }
 
         Tickets ticket = bus.getColaTiquetes().desencolar();
+        ticket.iniciarProceso();
         bus.setInspectorOcupado(true);
         bus.setTicketEnAtencion(ticket);
         colasManager.guardarColas(colaBuses);
@@ -109,10 +110,15 @@ public class Atencion {
         if (ticket == null) {
             throw new Exception("No hay tiquete en atencion para este bus.");
         }
-
+        
+        if (!ticket.getEstado().equals("en proceso")) {
+            JOptionPane.showMessageDialog(null, "El ticket no esta en proceso.");
+            return;
+        }
+        
         try {
-            ticket.setHoraAbordaje(LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss")));
-
+            
+            ticket.atender();
             boolean pagoRealizado = procesarPago(ticket);
 
             // El asiento reservado se libera siempre (pagó o no)

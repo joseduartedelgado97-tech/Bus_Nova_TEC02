@@ -296,7 +296,7 @@ public class Main {
                 String input = JOptionPane.showInputDialog(
                         estadoBuses
                         + "\n=== Módulo Atención ===\n"
-                        + "1. Iniciar atencion (Abordar)\n"
+                        + "1. Atender Ticket\n"
                         + "2. Finalizar atencion\n"
                         + "3. Ver atendidos\n"
                         + "0. Volver\n\n"
@@ -363,7 +363,7 @@ public class Main {
         if (busSeleccionado == null) return;
 
         try {
-            atencion.iniciarAtencion(busSeleccionado);
+            atencion.atenderTicketManual(busSeleccionado);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, "Error: " + e.getMessage());
         }

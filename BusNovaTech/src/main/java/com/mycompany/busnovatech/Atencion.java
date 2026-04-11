@@ -56,6 +56,10 @@ public class Atencion {
      * @param bus Bus cuyo inspector iniciará la atención
      * @throws Exception Si el bus es nulo, el inspector ya está ocupado o no hay tiquetes
      */
+    public void atenderTicketManual(Bus bus) throws Exception {
+    iniciarAtencion(bus);
+    }
+    
     public void iniciarAtencion(Bus bus) throws Exception {
         if (bus == null) {
             throw new Exception("Bus invalido.");

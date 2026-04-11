@@ -19,7 +19,7 @@ public class Tickets {
     private String monedaCuenta;
     private String horaCompra;
     private String horaAbordaje;
-
+    private String estado;
     /**
      * Tipo de servicio solicitado.
      * Valores posibles: VIP, Regular, Carga, Ejecutivo.
@@ -44,6 +44,7 @@ public class Tickets {
      */
     public Tickets(String nombre, String id, int edad, String monedaCuenta, TipoBus tipoBus) {
         this.nombre = nombre;
+        this.estado = "pendiente";
         this.id = id;
         this.edad = edad;
         this.monedaCuenta = monedaCuenta;
@@ -168,6 +169,20 @@ public class Tickets {
     public void setTipoBus(TipoBus tipoBus) {
         this.tipoBus = tipoBus;
     }
+    
+    public String getEstado() {
+        return estado;
+    }
+
+    public void iniciarProceso() {
+        this.estado = "en proceso";
+    }
+
+    public void atender() {
+        this.estado = "atendido";
+        this.horaAbordaje = LocalTime.now()
+                .format(DateTimeFormatter.ofPattern("HH:mm:ss"));
+    }
 
     /**
      * Representación en texto del tiquete para mostrar al usuario.
@@ -183,6 +198,7 @@ public class Tickets {
                 + "Moneda:        " + monedaCuenta + "\n"
                 + "Hora compra:   " + horaCompra + "\n"
                 + "Hora abordaje: " + horaAbordaje + "\n"
+                + "Estado: " + estado + "\n"
                 + "Servicio:      " + servicio + "\n"
                 + "Tipo bus:      " + tipoBus;
     }

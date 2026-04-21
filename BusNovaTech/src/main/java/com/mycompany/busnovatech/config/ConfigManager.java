@@ -291,6 +291,14 @@ import javax.swing.JOptionPane;
                     + " tiquete(s) en espera.");
             return;
         }
+        
+        // No se puede eliminar si el inspector esta atendiendo un tiquete
+        if (busAEliminar.isInspectorOcupado()) {
+            JOptionPane.showMessageDialog(null,
+            "No se puede eliminar el bus ID: " + idBus
+            + " porque el inspector esta ocupado atendiendo un tiquete.");
+            return;
+        }
 
         cola.eliminarPorId(idBus);
         guardarConfiguracion(config);

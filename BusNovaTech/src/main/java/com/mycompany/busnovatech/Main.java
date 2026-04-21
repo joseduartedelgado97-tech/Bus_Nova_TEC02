@@ -1,7 +1,6 @@
 package com.mycompany.busnovatech;
-
 import javax.swing.JOptionPane;
-
+import com.mycompany.busnovatech.Grafo.ModuloGrafo;
 import com.mycompany.busnovatech.config.*;
 import com.mycompany.busnovatech.Buses.*;
 import com.mycompany.busnovatech.Estructuras.*;
@@ -121,6 +120,7 @@ public class Main {
                         + "3. Módulo Atención / Cola\n"
                         + "4. MÓDULO 4 (Reportes / Historial)\n"
                         + "0. Cerrar Sesión\n\n"
+                        + "5. Módulo Grafo / Rutas\n"
                         + "Digite una opción:";
 
                 String input = JOptionPane.showInputDialog(texto);
@@ -156,6 +156,10 @@ public class Main {
 
                     case 4:
                         Modulo4Aportes.mostrar(listaUsuarios, configuracion);
+                        break;
+                        
+                    case 5:
+                        ModuloGrafo.mostrarMenu();
                         break;
 
                     case 0:

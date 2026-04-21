@@ -6,6 +6,7 @@ package com.mycompany.busnovatech;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.mycompany.busnovatech.BCCR.ServicioBCCR;
 import com.mycompany.busnovatech.Buses.Bus;
 import com.mycompany.busnovatech.Estructuras.ColaBuses;
 import com.mycompany.busnovatech.Modelos.TipoServicio;
@@ -36,6 +37,11 @@ public class Atencion {
      * Administrador de colas y persistencia de datos.
      */
     private ColasManager colasManager;
+
+    /**
+     * Crea la conexion con el servicio del BCCR para obtener el tipo de cambio.
+     */
+    private ServicioBCCR servicioBCCR = new ServicioBCCR();
 
     /**
      * Constructor principal de la clase Atencion.
@@ -226,12 +232,31 @@ public class Atencion {
 
         ticket.setServicio(servicioDeseado);
 
-        double monto = calcularMonto(servicioDeseado, libras);
+        double montoEnDolares = calcularMonto(servicioDeseado, libras);
+
+        double montoFinal;
+        String monedaDisplay;
+
+        if ("Colones".equalsIgnoreCase(ticket.getMonedaCuenta())) {
+            double tipoCambio = servicioBCCR.obtenerTipoCambioActual();
+            if (tipoCambio <= 0) {
+                // Fallback si el BCCR no responde
+                JOptionPane.showMessageDialog(null, 
+                    "No se pudo obtener el tipo de cambio del BCCR.\nSe usará un valor por defecto (₡500).");
+                tipoCambio = 500.0;
+            }
+            montoFinal = montoEnDolares * tipoCambio;
+            monedaDisplay = String.format("₡%.2f colones (TC: ₡%.2f por $1)", montoFinal, tipoCambio);
+        } else {
+            montoFinal = montoEnDolares;
+            monedaDisplay = String.format("$%.2f dólares", montoFinal);
+        }
 
         String opcionPagar = JOptionPane.showInputDialog(
-                "Monto a pagar: " + monto + "\n"
-                + "Digite 1 para pagar\n"
-                + "Digite 2 para no pagar"
+            "Monto a pagar: " + monedaDisplay + "\n"
+            + "Moneda del cliente: " + ticket.getMonedaCuenta() + "\n"
+            + "Digite 1 para pagar\n"
+            + "Digite 2 para no pagar"
         );
 
         if (opcionPagar == null) {
